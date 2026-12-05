@@ -20,5 +20,12 @@ namespace lab9
         {
             InitializeComponent();
         }
+
+        private void AuthButton_Click(object sender, RoutedEventArgs e)
+        {
+            BrowsingWindow window = new BrowsingWindow();
+            window.Show();
+            this.Close();
+        }
     }
 }
