@@ -13,10 +13,10 @@
             <RowDefinition/>
         </Grid.RowDefinitions>
        
-        <ListView Grid.Row="1" x:Name="ItemList" Width="600">
+        <ListView Grid.Row="1" x:Name="ItemList">
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <elem:ItemCard/>
+                    <elem:ItemCard Width="750"/>
                 </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>
