@@ -38,7 +38,7 @@ namespace lab9.elements
                         Grid.Background = (SolidColorBrush)new BrushConverter().ConvertFrom("#FF8080")!;
                     }
                     var now = DateTime.Now;
-                    bool orderedlastmonth = context.OrderItems.Where(o => o.Order.UserId == GlobalVars.currentuser.Id && o.Order.Date.Month == (now.Month - 1)).Any(o => o.Shoes.ModelId == s.Id);
+                    bool orderedlastmonth = context.OrderItems.Where(o => o.Order.UserId == GlobalVars.currentuser.Id && o.Order.Date.Year == now.Year && o.Order.Date.Month == (now.Month - 1)).Any(o => o.Shoes.ModelId == s.Id);
                     if (!orderedlastmonth)
                     {
                         OldPriceText.Visibility = Visibility.Visible;

@@ -10,10 +10,26 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition/>
         </Grid.RowDefinitions>
-       
-        <ListView Grid.Row="1" x:Name="ItemList">
+        <Label x:Name="NameLabel"/>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="1">
+            <TextBox x:Name="SearchBox" TextChanged="SearchBox_TextChanged" Width="300"/>
+            <Label Content="Категория:"/>
+            <ComboBox x:Name="FilterBox" SelectionChanged="FilterBox_SelectionChanged"
+                DisplayMemberPath="Name"
+                SelectedValuePath="Id"
+                SelectedValue="{Binding Id}"/>
+
+            <Label Content="Сортировать:"/>
+            <ComboBox x:Name="SortBox" SelectionChanged="SortBox_SelectionChanged">
+                <ComboBoxItem>Сначала дешевеле</ComboBoxItem>
+                <ComboBoxItem>Сначала дороже</ComboBoxItem>
+            </ComboBox>
+        </StackPanel>
+        <ListView Grid.Row="2" x:Name="ItemList">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <elem:ItemCard Width="750"/>
