@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using lab9.DB;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -23,6 +24,20 @@ namespace lab9
 
         private void AuthButton_Click(object sender, RoutedEventArgs e)
         {
+            string login = LoginBox.Text;
+            if (string.IsNullOrEmpty(login))
+            {
+                MessageBox.Show("Введите логин");
+                return;
+            }
+            using (ShelkovnDe9Context context = new ShelkovnDe9Context())
+            {
+                if (!context.Users.Any(u => u.Login == login))
+                {
+                    MessageBox.Show("Логин не найден");
+                }
+                GlobalVars.currentuser = context.Users.First(u => u.Login == login);
+            }
             BrowsingWindow window = new BrowsingWindow();
             window.Show();
             this.Close();

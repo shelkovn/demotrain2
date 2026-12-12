@@ -1,4 +1,5 @@
-﻿using System.Configuration;
+﻿using lab9.DB;
+using System.Configuration;
 using System.Data;
 using System.Windows;
 
@@ -7,6 +8,7 @@ namespace lab9
     /// <summary>
     /// Interaction logic for App.xaml
     /// </summary>
+    /// 
     public partial class App : Application
     {
     }

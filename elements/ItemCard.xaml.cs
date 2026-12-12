@@ -29,6 +29,22 @@ namespace lab9.elements
         {
             if (DataContext is ShoeModel s)
             {
+                using (ShelkovnDe9Context context = new ShelkovnDe9Context())
+                {
+                    int amount = context.Shoes.Where(shoe => shoe.ModelId == s.Id).Sum(shoe => shoe.AmountInStock);
+                    AmountLabel.Content = $"{amount} в наличии";
+                    if (amount <= 3)
+                    {
+                        Grid.Background = (SolidColorBrush)new BrushConverter().ConvertFrom("#FF8080")!;
+                    }
+                    var now = DateTime.Now;
+                    bool orderedlastmonth = context.OrderItems.Where(o => o.Order.UserId == GlobalVars.currentuser.Id && o.Order.Date.Month == (now.Month - 1)).Any(o => o.Shoes.ModelId == s.Id);
+                    if (!orderedlastmonth)
+                    {
+                        OldPriceText.Visibility = Visibility.Visible;
+                        PriceText.Text = (s.Price * 0.75).ToString();
+                    }
+                }
                 if (!string.IsNullOrEmpty(s.ImagePath))
                 {
                     try
