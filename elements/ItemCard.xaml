@@ -7,7 +7,7 @@
              mc:Ignorable="d" 
              d:DesignHeight="200" d:DesignWidth="600"
              DataContextChanged="UserControl_DataContextChanged">
-    <Grid x:Name="Grid">
+    <Grid x:Name="Grid" MouseLeftButtonUp="Grid_MouseLeftButtonUp">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="200"/>
             <ColumnDefinition/>

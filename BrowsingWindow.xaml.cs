@@ -123,5 +123,6 @@ namespace lab9
             }
             _shoesource.View.Refresh();
         }
+
     }
 }

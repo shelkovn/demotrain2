@@ -98,5 +98,14 @@ namespace lab9.elements
                 }
             }
         }
+
+        private void Grid_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            if (this.DataContext is ShoeModel s)
+            {
+                ItemSelectionWindow window = new ItemSelectionWindow(s);
+                window.Show();
+            }
+        }
     }
 }

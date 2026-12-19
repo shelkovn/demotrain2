@@ -1,0 +1,35 @@
+﻿<Window x:Class="lab9.ItemSelectionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:lab9"
+        mc:Ignorable="d"
+        Title="Просмотр товара" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="0.5*"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Image x:Name="ItemImg" MaxWidth="150" Source="{Binding ImagePath}"/>
+        <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock Text="{Binding Name}" />
+            <TextBlock Text="{Binding Description}" TextWrapping="Wrap"/>
+            <TextBlock Text="{Binding Material}" TextWrapping="Wrap"/>
+            <TextBlock x:Name="OldPriceBox" Text="{Binding Price}" TextDecorations="Strikethrough" Visibility="Collapsed"/>
+            <TextBlock x:Name="NewPriceBox" Text="{Binding Price}"/>
+            <TextBlock Text="{Binding Category.Name}"/>
+            <TextBlock Text="{Binding Subcategory.Name}"/>
+            <TextBlock Text="{Binding Manufacturer.Name}"/>
+
+            <Label Content="Размеры:"/>
+            <ComboBox x:Name="SizesBox" DisplayMemberPath="Size" SelectedValue="{Binding Id}" SelectedValuePath="Id" SelectionChanged="SizesBox_SelectionChanged"/>
+
+            <Label Content="Выберите размер, чтобы узнать его количество на складе:"/>
+            <TextBlock x:Name="AmountBox"/>
+
+            <Label Content="Выберите количество для заказа"/>
+            <TextBox x:Name="OrderAmountBox" Width="100" HorizontalAlignment="Left" TextChanged="OrderAmountBox_TextChanged"/>
+        </StackPanel>
+    </Grid>
+</Window>
