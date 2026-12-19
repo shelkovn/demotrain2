@@ -1,4 +1,5 @@
-﻿using System;
+﻿using lab9.DB;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows;
@@ -21,6 +22,19 @@ namespace lab9.elements
         public CartItemCard()
         {
             InitializeComponent();
+            if (this.DataContext is CartItem i)
+            {
+                using (ShelkovnDe9Context context = new ShelkovnDe9Context())
+                {
+                    var now = DateTime.Now;
+                    bool orderedlastmonth = context.OrderItems.Where(o => o.Order.UserId == GlobalVars.currentuser.Id && o.Order.Date.Year == now.Year && o.Order.Date.Month == (now.Month - 1)).Any(o => o.Shoes.ModelId == i.Shoe.ModelId);
+                    if (!orderedlastmonth)
+                    {
+                        OldPriceText.Visibility = Visibility.Visible;
+                        PriceText.Text = (i.Shoe.Model.Price * 0.75).ToString();
+                    }
+                }
+            }
         }
     }
 }

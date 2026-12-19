@@ -5,7 +5,7 @@ namespace lab9.DB;
 
 public partial class ShoeModel
 {
-    public int Id { get; set; }
+    public int Id { get;set; }
 
     public int CategoryId { get; set; }
 

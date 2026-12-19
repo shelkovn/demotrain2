@@ -23,7 +23,7 @@
             <TextBlock Text="{Binding Manufacturer.Name}"/>
 
             <Label Content="Размеры:"/>
-            <ComboBox x:Name="SizesBox" DisplayMemberPath="Size" SelectedValue="{Binding Id}" SelectedValuePath="Id" SelectionChanged="SizesBox_SelectionChanged"/>
+            <ComboBox x:Name="SizesBox" DisplayMemberPath="Size" SelectedValuePath="Id" SelectionChanged="SizesBox_SelectionChanged"/>
 
             <Label Content="Выберите размер, чтобы узнать его количество на складе:"/>
             <TextBlock x:Name="AmountBox"/>

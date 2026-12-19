@@ -1,4 +1,5 @@
 ﻿using lab9.DB;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -103,8 +104,12 @@ namespace lab9.elements
         {
             if (this.DataContext is ShoeModel s)
             {
-                ItemSelectionWindow window = new ItemSelectionWindow(s);
-                window.Show();
+                using (ShelkovnDe9Context context = new ShelkovnDe9Context())
+                {
+                    ShoeModel sm = context.ShoeModels.Include(sh => sh.Shoes).ThenInclude(sh => sh.Size).FirstOrDefault(sh => sh.Id == s.Id);
+                    ItemSelectionWindow window = new ItemSelectionWindow(sm);
+                    window.Show();
+                }
             }
         }
     }

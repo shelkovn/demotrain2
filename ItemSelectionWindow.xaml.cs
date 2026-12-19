@@ -1,4 +1,5 @@
 ﻿using lab9.DB;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -96,10 +97,9 @@ namespace lab9
             {
                 using (ShelkovnDe9Context context = new ShelkovnDe9Context())
                 {
-                    var sizes = context.Shoes.Where(s => s.ModelId == sm.Id && s.AmountInStock > 0).Select(s => s.Size).ToList();
+                    var sizes = context.Shoes.Where(sa => sa.ModelId == sm.Id && sa.AmountInStock > 0).Select(sb => sb.Size).ToList();
                     if (sizes.Any())
                     {
-                        SizesBox.Items.Clear();
                         SizesBox.ItemsSource = sizes;
                     }
                 }
@@ -136,7 +136,6 @@ namespace lab9
                     MessageBox.Show("Выберите размер");
                     return;
                 }
-                ShoeSize size = (ShoeSize)SizesBox.SelectedItem;
                 int amount;
                 if (!Int32.TryParse(OrderAmountBox.Text, out amount))
                 {
@@ -150,17 +149,30 @@ namespace lab9
                 }
                 using (ShelkovnDe9Context context = new ShelkovnDe9Context())
                 {
-                    var shoe = context.Shoes.FirstOrDefault(s => s.ModelId == sm.Id && s.SizeId == size.Id);
-                    if (shoe != null)
+                    ShoeSize size = context.ShoeSizes.FirstOrDefault(si => si.Size == ((ShoeSize)SizesBox.SelectedItem).Size);
+                    Shoe shoe = context.Shoes.FirstOrDefault(s => s.ModelId == sm.Id && s.SizeId == size.Id);
+                    if (shoe.AmountInStock < amount)
                     {
+                        MessageBox.Show("Количество для заказа превышает количество на складе");
+                        return;
+                    }
+                    if (GlobalVars.currentOrder.Any(i => i.Shoe.Id == shoe.Id)) //если уже есть обувь этой модели в заказе, найти и прибавить количество 
+                    {
+                        amount += GlobalVars.currentOrder.First(i => i.Shoe.Id == shoe.Id).Amount;
                         if (shoe.AmountInStock < amount)
                         {
-                            MessageBox.Show("Количество в заказе превышает количество на складе");
+                            MessageBox.Show("Количество для заказа в корзине превысит количество на складе");
                             return;
                         }
+                        GlobalVars.currentOrder.First(i => i.Shoe.Id == shoe.Id).Amount = amount;
+                    }
+                    else
+                    {
                         GlobalVars.currentOrder.Add(new CartItem(shoe, amount));
                     }
                 }
+                MessageBox.Show("Товар добавлен");
+                this.Close();
             }
         }
 
