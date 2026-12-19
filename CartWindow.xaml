@@ -8,12 +8,24 @@
         mc:Ignorable="d"
         Title="Оформление заказа" Height="450" Width="800">
     <Grid>
-        <ListView Grid.Row="2" x:Name="ItemList">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal">
+            <Button x:Name="ConfirmOrder" Content="Оформить заказ" Click="ConfirmOrder_Click" Margin="10"/>
+            <Button x:Name="ClearOrder" Content="Отменить заказ" Click="ClearOrder_Click" Margin="10"/>
+            <Button x:Name="BackToMenu" Content="Назад" Click="BackToMenu_Click" Margin="10"/>
+        </StackPanel>
+
+        <ListView x:Name="ItemList" Grid.Row="1">
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <elem:ItemCard Width="750"/>
+                    <elem:CartItemCard Width="750"/>
                 </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>
+        <TextBlock Grid.Row="1" x:Name="NoItemsWarning" Text="В корзине нет заказов" HorizontalAlignment="Center" VerticalAlignment="Center"/>
     </Grid>
 </Window>

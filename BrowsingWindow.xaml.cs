@@ -124,5 +124,11 @@ namespace lab9
             _shoesource.View.Refresh();
         }
 
+        private void CartButton_Click(object sender, RoutedEventArgs e)
+        {
+            CartWindow window = new CartWindow();
+            window.Show();
+            this.Close();
+        }
     }
 }

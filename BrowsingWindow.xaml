@@ -13,7 +13,8 @@
             <RowDefinition Height="auto"/>
             <RowDefinition/>
         </Grid.RowDefinitions>
-        <Label x:Name="NameLabel"/>
+        <Label x:Name="NameLabel" HorizontalAlignment="Left"/>
+        <Button x:Name="CartButton" Width="100" Content="Открыть корзину" HorizontalAlignment="Right" Click="CartButton_Click"/>
 
         <StackPanel Orientation="Horizontal" Grid.Row="1">
             <TextBox x:Name="SearchBox" TextChanged="SearchBox_TextChanged" Width="300"/>

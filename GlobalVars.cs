@@ -3,18 +3,23 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows.Automation;
+using Microsoft.EntityFrameworkCore;
 
 namespace lab9
 {
     public class CartItem
     {
+        public Shoe Shoe { get; set; }
+        public int Amount { get; set; }
         public CartItem(Shoe s, int amount)
         {
-            this.Shoe = s;
-            this.Amount = amount;
+           Amount = amount;
+
+           using (ShelkovnDe9Context context = new ShelkovnDe9Context())
+           {
+                Shoe = context.Shoes.Include(sh => sh.Model).Include(sh => sh.Size).FirstOrDefault(shoe => shoe.Id == s.Id);
+           }
         }
-        public Shoe Shoe;
-        public int Amount;
     }
 
     public static class GlobalVars

@@ -16,9 +16,9 @@ namespace lab9.elements
     /// <summary>
     /// Логика взаимодействия для CartItem.xaml
     /// </summary>
-    public partial class CartItem : UserControl
+    public partial class CartItemCard : UserControl
     {
-        public CartItem()
+        public CartItemCard()
         {
             InitializeComponent();
         }
