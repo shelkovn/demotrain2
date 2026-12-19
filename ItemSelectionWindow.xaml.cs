@@ -1,6 +1,7 @@
 ﻿using lab9.DB;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.IO;
 using System.Text;
 using System.Windows;
@@ -125,5 +126,43 @@ namespace lab9
         {
             //OrderAmountBox.Text = OrderAmountBox.Text;
         }
+
+        private void AddToOrderButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (this.DataContext is ShoeModel sm)
+            {
+                if (SizesBox.SelectedItem == null)
+                {
+                    MessageBox.Show("Выберите размер");
+                    return;
+                }
+                ShoeSize size = (ShoeSize)SizesBox.SelectedItem;
+                int amount;
+                if (!Int32.TryParse(OrderAmountBox.Text, out amount))
+                {
+                    MessageBox.Show("Введите валидное количество для заказа");
+                    return;
+                }
+                if (amount <= 0)
+                {
+                    MessageBox.Show("Введите положительное количество для заказа");
+                    return;
+                }
+                using (ShelkovnDe9Context context = new ShelkovnDe9Context())
+                {
+                    var shoe = context.Shoes.FirstOrDefault(s => s.ModelId == sm.Id && s.SizeId == size.Id);
+                    if (shoe != null)
+                    {
+                        if (shoe.AmountInStock < amount)
+                        {
+                            MessageBox.Show("Количество в заказе превышает количество на складе");
+                            return;
+                        }
+                        GlobalVars.currentOrder.Add(new CartItem(shoe, amount));
+                    }
+                }
+            }
+        }
+
     }
 }

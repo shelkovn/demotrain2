@@ -29,7 +29,8 @@
             <TextBlock x:Name="AmountBox"/>
 
             <Label Content="Выберите количество для заказа"/>
-            <TextBox x:Name="OrderAmountBox" Width="100" HorizontalAlignment="Left" TextChanged="OrderAmountBox_TextChanged"/>
+            <TextBox x:Name="OrderAmountBox" Width="100" HorizontalAlignment="Left" />
+            <Button x:Name="AddToOrderButton" Click="AddToOrderButton_Click"/>
         </StackPanel>
     </Grid>
 </Window>
